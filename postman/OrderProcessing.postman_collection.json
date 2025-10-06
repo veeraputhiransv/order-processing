@@ -1,0 +1,76 @@
+{
+  "info": {
+    "name": "Order Processing API",
+    "_postman_id": "e2b24dfe-0000-0000-0000-abcdef123456",
+    "description": "Sample requests for the Order Processing API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/orders",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "orders"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerName\": \"Alice\",\n  \"items\": [\n    {\n      \"sku\": \"SKU-1\",\n      \"name\": \"Pen\",\n      \"unitPrice\": 15.5,\n      \"quantity\": 2\n    },\n    {\n      \"sku\": \"SKU-2\",\n      \"name\": \"Notebook\",\n      \"unitPrice\": 80,\n      \"quantity\": 1\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Order by ID",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/orders/1"
+      }
+    },
+    {
+      "name": "List Orders (PROCESSING)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/orders?status=PROCESSING"
+      }
+    },
+    {
+      "name": "Update Status to SHIPPED",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8080/api/orders/1/status",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\": \"SHIPPED\"}"
+        }
+      }
+    },
+    {
+      "name": "Cancel Order",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/orders/1/cancel"
+      }
+    }
+  ]
+}
